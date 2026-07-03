@@ -1,7 +1,8 @@
 import axios from 'axios';
 import type { SSOLoginResponse, UserAccount, AuthProvider } from '@/types/auth';
+import { getApiBaseUrl } from "@/lib/api-base-url";
 
-const API_URL = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:8000';
+const API_URL = getApiBaseUrl() || 'http://localhost:8000';
 
 export class UnifiedAuthClient {
   private baseURL: string;

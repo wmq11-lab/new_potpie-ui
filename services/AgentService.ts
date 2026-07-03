@@ -2,11 +2,12 @@ import axios, { AxiosResponse } from "axios";
 import getHeaders from "@/app/utils/headers.util";
 import { CustomAgentsFormValues } from "@/lib/Schema";
 import { parseApiError } from "@/lib/utils";
+import { getApiBaseUrl } from "@/lib/api-base-url";
 
 export default class AgentService {
   static async getAgentTypes() {
     const headers = await getHeaders();
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const baseUrl = getApiBaseUrl();
     try {
       const response = await axios.get(
         `${baseUrl}/api/v1/list-available-agents/`,
@@ -23,7 +24,7 @@ export default class AgentService {
 
   static async getAgentList(includePublic = false, includeShared = false) {
     const headers = await getHeaders();
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const baseUrl = getApiBaseUrl();
     try {
       console.log("Fetching agent list with params:", {
         includePublic,
@@ -63,7 +64,7 @@ export default class AgentService {
     customAgentData: CustomAgentsFormValues
   ) {
     const headers = await getHeaders();
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const baseUrl = getApiBaseUrl();
     try {
       const response = await axios.put(
         `${baseUrl}/api/v1/custom-agents/agents/${agentId}`,
@@ -79,7 +80,7 @@ export default class AgentService {
 
   static async createAgent(customAgentData: CustomAgentsFormValues) {
     const headers = await getHeaders();
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const baseUrl = getApiBaseUrl();
     try {
       const response = await axios.post(
         `${baseUrl}/api/v1/custom-agents/agents/`,
@@ -97,7 +98,7 @@ export default class AgentService {
 
   static async createAgentFromPrompt(prompt: string) {
     const headers = await getHeaders();
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const baseUrl = getApiBaseUrl();
     try {
       const response = await axios.post(
         `${baseUrl}/api/v1/custom-agents/agents/auto/`,
@@ -112,7 +113,7 @@ export default class AgentService {
 
   static async getAgentDetails(agentId: string, userId: string) {
     const headers = await getHeaders();
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const baseUrl = getApiBaseUrl();
 
     try {
       const response = await axios.get(
@@ -137,7 +138,7 @@ export default class AgentService {
     visibility: "private" | "public" | "shared"
   ) {
     const headers = await getHeaders();
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const baseUrl = getApiBaseUrl();
     try {
       console.log(`Setting agent ${agentId} visibility to:`, visibility);
       const response = await axios.post(
@@ -162,7 +163,7 @@ export default class AgentService {
     visibility?: "private" | "public" | "shared"
   ) {
     const headers = await getHeaders();
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const baseUrl = getApiBaseUrl();
     try {
       const response = await axios.post(
         `${baseUrl}/api/v1/custom-agents/agents/share`,
@@ -184,7 +185,7 @@ export default class AgentService {
     visibility: "private" | "public" | "shared"
   ) {
     const headers = await getHeaders();
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const baseUrl = getApiBaseUrl();
     try {
       const response = await axios.post(
         `${baseUrl}/api/v1/custom-agents/agents/share`,
@@ -202,7 +203,7 @@ export default class AgentService {
 
   static async revokeAgentAccess(agentId: string, email: string) {
     const headers = await getHeaders();
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const baseUrl = getApiBaseUrl();
     try {
       const response = await axios.post(
         `${baseUrl}/api/v1/custom-agents/agents/revoke-access`,
@@ -220,7 +221,7 @@ export default class AgentService {
 
   static async getSharedAgentsDetails(agentId: string) {
     const headers = await getHeaders();
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const baseUrl = getApiBaseUrl();
     try {
       console.log(`Fetching sharing details for agent ${agentId}`);
       const response = await axios.get(

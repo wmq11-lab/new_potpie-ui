@@ -24,6 +24,7 @@ import { ParsingStatusEnum } from "@/lib/Constants";
 import { useProFeatureError } from "@/lib/hooks/useProFeatureError";
 import { ProFeatureModal } from "@/components/Layouts/ProFeatureModal";
 import { useGithubAppPopup } from "../idea/hooks/useGithubAppPopup";
+import { getApiBaseUrl } from "@/lib/api-base-url";
 
 interface Repo {
   id: string;
@@ -190,7 +191,7 @@ export default function NewChatPage() {
     queryKey: ["user-projects"],
     queryFn: async () => {
       const headers = await getHeaders();
-      const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+      const baseUrl = getApiBaseUrl();
       try {
         const response = await axios.get(`${baseUrl}/api/v1/projects/list`, {
           headers,
@@ -409,7 +410,7 @@ export default function NewChatPage() {
   const createProjectMutation = useMutation({
     mutationFn: async (idea: string): Promise<Project> => {
       const headers = await getHeaders();
-      const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+      const baseUrl = getApiBaseUrl();
       const response = await axios.post(
         `${baseUrl}/api/v1/projects/`,
         { idea },
@@ -566,7 +567,7 @@ export default function NewChatPage() {
       repoId: string;
     }) => {
       const headers = await getHeaders();
-      const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+      const baseUrl = getApiBaseUrl();
       const response = await axios.post(
         `${baseUrl}/api/v1/repos/select`,
         { project_id: projectId, repo_id: repoId },

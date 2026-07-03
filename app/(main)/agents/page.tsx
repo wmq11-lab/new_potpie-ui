@@ -36,6 +36,7 @@ import { useSelector } from "react-redux";
 import { RootState } from "@/lib/state/store";
 import { planTypesEnum } from "@/lib/Constants";
 import AgentService from "@/services/AgentService";
+import { getApiBaseUrl } from "@/lib/api-base-url";
 
 const CustomAgent: React.FC = () => {
   const searchParams = useSearchParams();
@@ -134,7 +135,7 @@ const CustomAgent: React.FC = () => {
 
   const fetchTools = async () => {
     const header = await getHeaders();
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const baseUrl = getApiBaseUrl();
     const response = await axios.get(`${baseUrl}/api/v1/tools/list_tools`, {
       headers: header,
     });

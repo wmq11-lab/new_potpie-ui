@@ -1,6 +1,7 @@
 import axios from "axios";
 import getHeaders from "@/app/utils/headers.util";
 import { ParsingStatusEnum } from "@/lib/Constants";
+import { getApiBaseUrl } from "@/lib/api-base-url";
 
 // Define a type for the headers
 type Headers = {
@@ -12,7 +13,7 @@ export default class BranchAndRepositoryService {
 
     static async parseRepo(repo_name: string, branch_name?: string, filters?: any, commit_id?: string) {
         const headers = await getHeaders();
-        const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+        const baseUrl = getApiBaseUrl();
 
         try {
             const payload: any = { repo_name };
@@ -38,7 +39,7 @@ export default class BranchAndRepositoryService {
 
     static async getParsingStatus(projectId: string) {
         const headers = await getHeaders();
-        const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+        const baseUrl = getApiBaseUrl();
 
         try {
             const statusResponse = await axios.get(
@@ -53,7 +54,7 @@ export default class BranchAndRepositoryService {
 
     static async getUserRepositories(search?: string) {
         const headers: Headers = await getHeaders();
-        const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+        const baseUrl = getApiBaseUrl();
 
         console.log("BranchAndRepositoryService: Getting user repositories");
         console.log(`BranchAndRepositoryService: Base URL: ${baseUrl}`);
@@ -100,7 +101,7 @@ export default class BranchAndRepositoryService {
         options: { search?: string; limit?: number; offset?: number } = {}
     ): Promise<{ repositories: any[]; has_next_page: boolean }> {
         const headers: Headers = await getHeaders();
-        const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+        const baseUrl = getApiBaseUrl();
 
         const params: Record<string, string | number> = {};
         if (options.search) {
@@ -127,7 +128,7 @@ export default class BranchAndRepositoryService {
 
     static async getUserProjects() {
       const headers = await getHeaders();
-      const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+      const baseUrl = getApiBaseUrl();
 
       try {
           const statusResponse = await axios.get(
@@ -142,7 +143,7 @@ export default class BranchAndRepositoryService {
 
     static async getBranchList(repoName: string, search?: string) {
         const headers = await getHeaders();
-        const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+        const baseUrl = getApiBaseUrl();
 
         try {
             console.log(`Fetching branches for repo: ${repoName}`);
@@ -205,7 +206,7 @@ export default class BranchAndRepositoryService {
         options: { search?: string; limit?: number; offset?: number } = {}
     ): Promise<{ branches: string[]; has_next_page: boolean; total_count?: number }> {
         const headers = await getHeaders();
-        const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+        const baseUrl = getApiBaseUrl();
 
         const params: Record<string, string | number> = { repo_name: repoName };
         if (options.search) {
@@ -237,7 +238,7 @@ export default class BranchAndRepositoryService {
 
     static async getRepoStructure(repoName: string, branchName: string) {
         const headers = await getHeaders();
-        const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+        const baseUrl = getApiBaseUrl();
 
         try {
             const response = await axios.get(
@@ -259,7 +260,7 @@ export default class BranchAndRepositoryService {
 
     static async check_public_repo(repoName: string) {
       const headers = await getHeaders();
-      const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+      const baseUrl = getApiBaseUrl();
 
       try {
         const response = await axios.get(
@@ -284,7 +285,7 @@ export default class BranchAndRepositoryService {
 
     static async checkParsingStatus(repoName: string, branchName?: string, filters?: any, commitId?: string) {
       const headers = await getHeaders();
-      const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+      const baseUrl = getApiBaseUrl();
 
       try {
         const payload: any = { repo_name: repoName };

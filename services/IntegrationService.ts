@@ -1,6 +1,7 @@
 import axios from "axios";
 import getHeaders from "@/app/utils/headers.util";
 import { parseApiError } from "@/lib/utils";
+import { getApiBaseUrl } from "@/lib/api-base-url";
 
 export interface ConnectedIntegrationResponse {
   status: string;
@@ -58,7 +59,7 @@ export interface ConnectedIntegration {
 export default class IntegrationService {
   static async getConnectedIntegrations(): Promise<ConnectedIntegration[]> {
     const headers = await getHeaders();
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const baseUrl = getApiBaseUrl();
 
     try {
       const response = await axios.get<ConnectedIntegrationResponse>(
@@ -102,7 +103,7 @@ export default class IntegrationService {
 
   static async deleteIntegration(integrationId: string): Promise<void> {
     const headers = await getHeaders();
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const baseUrl = getApiBaseUrl();
 
     try {
       await axios.delete(`${baseUrl}/api/v1/integrations/${integrationId}`, {
@@ -119,7 +120,7 @@ export default class IntegrationService {
     name: string
   ): Promise<void> {
     const headers = await getHeaders();
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const baseUrl = getApiBaseUrl();
 
     try {
       await axios.put(
@@ -139,7 +140,7 @@ export default class IntegrationService {
 
   static async checkLinearIntegrationStatus(userId: string): Promise<any> {
     const headers = await getHeaders();
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const baseUrl = getApiBaseUrl();
 
     try {
       const response = await axios.get(
@@ -158,7 +159,7 @@ export default class IntegrationService {
 
   static async revokeLinearIntegration(userId: string): Promise<any> {
     const headers = await getHeaders();
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const baseUrl = getApiBaseUrl();
 
     try {
       const response = await axios.delete(
@@ -177,7 +178,7 @@ export default class IntegrationService {
 
   static async checkSlackIntegrationStatus(userId: string): Promise<any> {
     const headers = await getHeaders();
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const baseUrl = getApiBaseUrl();
 
     try {
       const response = await axios.get(
@@ -196,7 +197,7 @@ export default class IntegrationService {
 
   static async revokeSlackIntegration(userId: string): Promise<any> {
     const headers = await getHeaders();
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const baseUrl = getApiBaseUrl();
 
     try {
       const response = await axios.delete(
@@ -215,7 +216,7 @@ export default class IntegrationService {
 
   static async checkJiraIntegrationStatus(userId: string): Promise<any> {
     const headers = await getHeaders();
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const baseUrl = getApiBaseUrl();
 
     try {
       const response = await axios.get(
@@ -234,7 +235,7 @@ export default class IntegrationService {
 
   static async revokeJiraIntegration(userId: string): Promise<any> {
     const headers = await getHeaders();
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const baseUrl = getApiBaseUrl();
 
     try {
       const response = await axios.delete(
@@ -253,7 +254,7 @@ export default class IntegrationService {
 
   static async checkConfluenceIntegrationStatus(userId: string): Promise<any> {
     const headers = await getHeaders();
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const baseUrl = getApiBaseUrl();
 
     try {
       const response = await axios.get(
@@ -272,7 +273,7 @@ export default class IntegrationService {
 
   static async revokeConfluenceIntegration(userId: string): Promise<any> {
     const headers = await getHeaders();
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const baseUrl = getApiBaseUrl();
 
     try {
       const response = await axios.delete(

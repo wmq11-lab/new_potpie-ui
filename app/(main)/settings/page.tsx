@@ -22,6 +22,7 @@ import SettingsService, {
   type AnalyticsSummary,
 } from "@/services/SettingsService";
 import dayjs from "dayjs";
+import { getApiBaseUrl } from "@/lib/api-base-url";
 
 const StackedBarChart = dynamic(() => import("./StackedBarChart"), {
   ssr: false,
@@ -32,7 +33,7 @@ const StackedBarChart = dynamic(() => import("./StackedBarChart"), {
   ),
 });
 
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
+const BASE_URL = getApiBaseUrl();
 
 // ── Heatmap helpers ────────────────────────────────────────────────────────────
 function intensityColor(val: number): string {

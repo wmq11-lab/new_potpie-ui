@@ -3,6 +3,7 @@ import getHeaders from "@/app/utils/headers.util";
 import { Visibility } from "@/lib/Constants";
 import { SessionInfo, TaskStatus } from "@/lib/types/session";
 import { isMultimodalEnabled } from "@/lib/utils";
+import { getApiBaseUrl } from "@/lib/api-base-url";
 
 /** Tool call from message history / stream API */
 export interface ToolCall {
@@ -157,7 +158,7 @@ export default class ChatService {
     branch_id: string | number;
   }) {
     const headers = await getHeaders();
-    const baseUrl = process.env.NEXT_PUBLIC_CONVERSATION_BASE_URL;
+    const baseUrl = getApiBaseUrl();
     try {
       // Prepare the request body
       const requestBody: any = {
@@ -189,7 +190,7 @@ export default class ChatService {
     try {
       const headers = await getHeaders();
       const response = await axios.get(
-        `${process.env.NEXT_PUBLIC_CONVERSATION_BASE_URL}/api/v1/conversations/${conversationId}/active-session`,
+        `${getApiBaseUrl()}/api/v1/conversations/${conversationId}/active-session`,
         { headers }
       );
       return response.data;
@@ -207,7 +208,7 @@ export default class ChatService {
     try {
       const headers = await getHeaders();
       const response = await axios.get(
-        `${process.env.NEXT_PUBLIC_CONVERSATION_BASE_URL}/api/v1/conversations/${conversationId}/task-status`,
+        `${getApiBaseUrl()}/api/v1/conversations/${conversationId}/task-status`,
         { headers }
       );
       return response.data;
@@ -244,7 +245,7 @@ export default class ChatService {
       const headers = await getHeaders();
 
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_CONVERSATION_BASE_URL}/api/v1/conversations/${conversationId}/resume/${sessionId}`,
+        `${getApiBaseUrl()}/api/v1/conversations/${conversationId}/resume/${sessionId}`,
         {
           method: "POST",
           headers: headers as HeadersInit,
@@ -378,7 +379,7 @@ export default class ChatService {
 
       // Build URL with cursor as query parameter
       const url = new URL(
-        `${process.env.NEXT_PUBLIC_CONVERSATION_BASE_URL}/api/v1/conversations/${chatId}/resume/${sessionId}`
+        `${getApiBaseUrl()}/api/v1/conversations/${chatId}/resume/${sessionId}`
       );
       if (cursor) {
         url.searchParams.set("cursor", cursor);
@@ -614,7 +615,7 @@ export default class ChatService {
 
       // Build URL with query parameters
       const url = new URL(
-        `${process.env.NEXT_PUBLIC_CONVERSATION_BASE_URL}/api/v1/conversations/${conversationId}/message`
+        `${getApiBaseUrl()}/api/v1/conversations/${conversationId}/message`
       );
       url.searchParams.set("stream", "true");
       if (currentSessionId) {
@@ -895,7 +896,7 @@ export default class ChatService {
   ): Promise<LoadedMessage[]> {
     const headers = await getHeaders();
     const response = await axios.get(
-      `${process.env.NEXT_PUBLIC_CONVERSATION_BASE_URL}/api/v1/conversations/${conversationId}/messages`,
+      `${getApiBaseUrl()}/api/v1/conversations/${conversationId}/messages`,
       {
         headers,
         params: { start, limit },
@@ -930,7 +931,7 @@ export default class ChatService {
 
     try {
       const response = await axios.get(
-        `${process.env.NEXT_PUBLIC_CONVERSATION_BASE_URL}/api/v1/conversations/${conversationId}/info`,
+        `${getApiBaseUrl()}/api/v1/conversations/${conversationId}/info`,
         { headers }
       );
       return response.data;
@@ -994,7 +995,7 @@ export default class ChatService {
 
       // Build URL with query parameters
       const url = new URL(
-        `${process.env.NEXT_PUBLIC_CONVERSATION_BASE_URL}/api/v1/conversations/${conversationId}/regenerate`
+        `${getApiBaseUrl()}/api/v1/conversations/${conversationId}/regenerate`
       );
       url.searchParams.set("stream", "true");
       url.searchParams.set("background", "true");
@@ -1125,7 +1126,7 @@ export default class ChatService {
     attachmentIds?: string[]
   ) {
     const headers = await getHeaders();
-    const baseUrl = process.env.NEXT_PUBLIC_CONVERSATION_BASE_URL;
+    const baseUrl = getApiBaseUrl();
     try {
       // Build request body with all required fields
       const requestBody: any = {
@@ -1166,7 +1167,7 @@ export default class ChatService {
   static async getAllChats() {
     const headers = await getHeaders();
     const response = await axios.get(
-      `${process.env.NEXT_PUBLIC_CONVERSATION_BASE_URL}/api/v1/conversations`,
+      `${getApiBaseUrl()}/api/v1/conversations`,
       {
         params: {
           start: 0,
@@ -1181,7 +1182,7 @@ export default class ChatService {
   static async renameChat(conversationId: string, title: string) {
     const headers = await getHeaders();
     const response = await axios.patch(
-      `${process.env.NEXT_PUBLIC_CONVERSATION_BASE_URL}/api/v1/conversations/${conversationId}/rename`,
+      `${getApiBaseUrl()}/api/v1/conversations/${conversationId}/rename`,
       {
         title: title,
       },
@@ -1193,7 +1194,7 @@ export default class ChatService {
   static async deleteChat(conversationId: string) {
     const headers = await getHeaders();
     const response = await axios.delete(
-      `${process.env.NEXT_PUBLIC_CONVERSATION_BASE_URL}/api/v1/conversations/${conversationId}`,
+      `${getApiBaseUrl()}/api/v1/conversations/${conversationId}`,
       {
         headers,
       }
@@ -1220,7 +1221,7 @@ export default class ChatService {
           filteredEmails.length > 0 ? filteredEmails : null; // Set to undefined if empty
       }
       const response = await axios.post(
-        `${process.env.NEXT_PUBLIC_CONVERSATION_BASE_URL}/api/v1/conversations/share`,
+        `${getApiBaseUrl()}/api/v1/conversations/share`,
         payload,
         { headers }
       );
@@ -1246,7 +1247,7 @@ export default class ChatService {
     const headers = await getHeaders();
     try {
       const response = await axios.get(
-        `${process.env.NEXT_PUBLIC_CONVERSATION_BASE_URL}/api/v1/conversations/${conversationId}/shared-emails`,
+        `${getApiBaseUrl()}/api/v1/conversations/${conversationId}/shared-emails`,
         { headers }
       );
       return response;
@@ -1269,7 +1270,7 @@ export default class ChatService {
     const headers = await getHeaders();
     try {
       const response = await axios.post(
-        `${process.env.NEXT_PUBLIC_CONVERSATION_BASE_URL}/api/v1/prompts/enhancer`,
+        `${getApiBaseUrl()}/api/v1/prompts/enhancer`,
         {
           conversation_id: conversationId,
           prompt: prompt,
@@ -1287,7 +1288,7 @@ export default class ChatService {
     try {
       const headers = await getHeaders();
       const url = new URL(
-        `${process.env.NEXT_PUBLIC_CONVERSATION_BASE_URL}/api/v1/conversations/${conversationId}/stop`
+        `${getApiBaseUrl()}/api/v1/conversations/${conversationId}/stop`
       );
       if (sessionId) {
         url.searchParams.set("session_id", sessionId);
@@ -1306,7 +1307,7 @@ export default class ChatService {
   static async updateAgent(conversationId: string, agentId: string) {
     const headers = await getHeaders();
     const response = await axios.patch(
-      `${process.env.NEXT_PUBLIC_CONVERSATION_BASE_URL}/api/v1/conversations/${conversationId}/agent`,
+      `${getApiBaseUrl()}/api/v1/conversations/${conversationId}/agent`,
       { agent_id: agentId },
       { headers }
     );

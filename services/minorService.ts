@@ -1,12 +1,13 @@
 import axios from "axios";
 import getHeaders from "@/app/utils/headers.util";
+import { getApiBaseUrl } from "@/lib/api-base-url";
 
 export default class MinorService {
   static async getProfilePicture(userId: string) {
     try {
       const headers = await getHeaders();
       const response = await axios.get(
-        `${process.env.NEXT_PUBLIC_BASE_URL}/api/v1/user/${userId}/public-profile`,
+        `${getApiBaseUrl()}/api/v1/user/${userId}/public-profile`,
         {
           headers,
         }
@@ -17,7 +18,7 @@ export default class MinorService {
     }
   }
   static async fetchUserSubscription (userId: string) {
-    const baseUrl = process.env.NEXT_PUBLIC_SUBSCRIPTION_BASE_URL;
+    const baseUrl = getApiBaseUrl();
     const subscriptionChecksEnabled =
       process.env.NEXT_PUBLIC_ENABLE_SUBSCRIPTION_CHECKS === "true";
     if (
@@ -38,7 +39,7 @@ export default class MinorService {
   };
 
   static async cancelUserSubscription (userId: string) {
-    const baseUrl = process.env.NEXT_PUBLIC_SUBSCRIPTION_BASE_URL;
+    const baseUrl = getApiBaseUrl();
     const response = await axios.post(
       `${baseUrl}/cancel-subscription?user_id=${userId}`
     );
@@ -49,7 +50,7 @@ export default class MinorService {
     try {
       const headers = await getHeaders();
       const response = await axios.get(
-        `${process.env.NEXT_PUBLIC_BASE_URL}/api/v1/usage/usage`,
+        `${getApiBaseUrl()}/api/v1/usage/usage`,
         {
           headers,
           params: {

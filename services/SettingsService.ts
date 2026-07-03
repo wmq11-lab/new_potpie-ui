@@ -1,6 +1,7 @@
 import axios from "axios";
 import getHeaders from "@/app/utils/headers.util";
 import ModelService from "@/services/ModelService";
+import { getApiBaseUrl } from "@/lib/api-base-url";
 
 export interface TokensByDayItem {
   date: string;
@@ -26,7 +27,7 @@ export interface AnalyticsSummary {
 export default class SettingsService {
   static async getApiKey(): Promise<{ api_key: string }> {
     const headers = await getHeaders();
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const baseUrl = getApiBaseUrl();
     try {
       const response = await axios.get<{ api_key: string }>(
         `${baseUrl}/api/v1/api-keys`,
@@ -40,7 +41,7 @@ export default class SettingsService {
 
   static async generateApiKey(): Promise<{ api_key: string }> {
     const headers = await getHeaders();
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const baseUrl = getApiBaseUrl();
     try {
       const response = await axios.post<{ api_key: string }>(
         `${baseUrl}/api/v1/api-keys`,
@@ -59,7 +60,7 @@ export default class SettingsService {
     integration_keys: Array<{ service: string; api_key: string }>;
   } | null> {
     const headers = await getHeaders();
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const baseUrl = getApiBaseUrl();
     try {
       const response = await axios.get(
         `${baseUrl}/api/v1/secrets/all`,
@@ -75,7 +76,7 @@ export default class SettingsService {
 
   static async getTokensByDay(startDate?: string, endDate?: string): Promise<TokensByDayItem[]> {
     const headers = await getHeaders();
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const baseUrl = getApiBaseUrl();
     const params: Record<string, string> = {};
     if (startDate) params.start_date = startDate;
     if (endDate) params.end_date = endDate;
@@ -88,7 +89,7 @@ export default class SettingsService {
 
   static async getAnalyticsSummary(startDate?: string, endDate?: string): Promise<AnalyticsSummary> {
     const headers = await getHeaders();
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const baseUrl = getApiBaseUrl();
     const params: Record<string, string> = {};
     if (startDate) params.start_date = startDate;
     if (endDate) params.end_date = endDate;
@@ -120,7 +121,7 @@ export default class SettingsService {
 
   static async saveProviderKey(provider: string, api_key: string): Promise<void> {
     const headers = await getHeaders();
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const baseUrl = getApiBaseUrl();
     const model = await SettingsService.resolveModel(provider);
     try {
       await axios.post(

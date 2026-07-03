@@ -32,11 +32,12 @@ import {
 } from "@/components/ui/table";
 import { Label } from "@radix-ui/react-label";
 import { Separator } from "@radix-ui/react-select";
-import { Eye, EyeOff, Trash, Plus } from "lucide-react";
+import { Eye, EyeOff, Trash, Plus, Copy } from "lucide-react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "@/components/ui/sonner";
 import getHeaders from "@/app/utils/headers.util";
 import ModelService from "@/services/ModelService";
+import { getApiBaseUrl } from "@/lib/api-base-url";
 
 interface KeySecrets {
   inference_config: {
@@ -60,7 +61,7 @@ interface ProviderInfo {
   inference_model_id: string;
 }
 
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
+const BASE_URL = getApiBaseUrl();
 
 const KeyManagement = () => {
   const queryClient = useQueryClient();
@@ -310,11 +311,18 @@ const KeyManagement = () => {
   const { mutate: generateApiKey, isPending: isGenerating } = useMutation({
     mutationFn: async () => {
       const headers = await getHeaders();
-      return axios.post(`${BASE_URL}/api/v1/api-keys`, {}, { headers });
+      return axios.post<{ api_key: string }>(
+        `${BASE_URL}/api/v1/api-keys`,
+        {},
+        { headers }
+      );
     },
-    onSuccess: () => {
-      toast.success("API Key generated successfully");
-      refetchKey();
+    onSuccess: (response) => {
+      toast.success("API Key generated — copy it now");
+      queryClient.setQueryData<ApiKeyState>(["api-key"], {
+        api_key: response.data.api_key,
+        isVisible: true,
+      });
     },
     onError: (error: any) => {
       toast.error(
@@ -742,12 +750,26 @@ const KeyManagement = () => {
                     size="icon"
                     onClick={toggleKeyVisibility}
                     disabled={isRevoking}
+                    title={apiKey.isVisible ? "Hide API Key" : "Show API Key"}
                   >
                     {apiKey.isVisible ? (
                       <EyeOff className="h-4 w-4" />
                     ) : (
                       <Eye className="h-4 w-4" />
                     )}
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => {
+                      if (!apiKey?.api_key) return;
+                      navigator.clipboard.writeText(apiKey.api_key);
+                      toast.success("API Key copied");
+                    }}
+                    disabled={isRevoking}
+                    title="Copy API Key"
+                  >
+                    <Copy className="h-4 w-4" />
                   </Button>
                   <Button
                     variant="ghost"

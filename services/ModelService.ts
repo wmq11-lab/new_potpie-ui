@@ -1,5 +1,6 @@
 import getHeaders from "@/app/utils/headers.util";
 import axios from "axios";
+import { getApiBaseUrl } from "@/lib/api-base-url";
 
 export interface Model {
   description: string;
@@ -17,7 +18,7 @@ export interface ModelListResponse {
 export default class ModelService {
   static async listModels(): Promise<ModelListResponse> {
     const headers = await getHeaders();
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const baseUrl = getApiBaseUrl();
 
     try {
       const response = await axios.get(
@@ -34,7 +35,7 @@ export default class ModelService {
 
   static async setCurrentModel(model_id: string): Promise<any> {
     const headers = await getHeaders();
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const baseUrl = getApiBaseUrl();
 
     try {
       const response = await axios.post(
@@ -52,7 +53,7 @@ export default class ModelService {
 
   static async getCurrentModel(): Promise<any> {
     const headers = await getHeaders();
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const baseUrl = getApiBaseUrl();
 
     try {
       const response = await axios.get(

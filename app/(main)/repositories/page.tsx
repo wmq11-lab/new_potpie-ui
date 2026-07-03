@@ -9,6 +9,7 @@ import axios from "axios";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { LucideGithub } from "lucide-react";
+import { getApiBaseUrl } from "@/lib/api-base-url";
 
 const AllRepos = () => {
   const [searchTerm, setSearchTerm] = useState("");
@@ -30,7 +31,7 @@ const AllRepos = () => {
     queryKey: ["all-repos"],
     queryFn: async () => {
       const headers = await getHeaders();
-      const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+      const baseUrl = getApiBaseUrl();
       const response = await axios.get(`${baseUrl}/api/v1/github/user-repos`, {
         headers: headers,
       });

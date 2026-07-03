@@ -1,6 +1,6 @@
 import getHeaders from "@/app/utils/headers.util";
 import { Button } from "@/components/ui/button";
-import { isMultimodalEnabled, getAgentDisplayLabel } from "@/lib/utils";
+import { isMultimodalEnabled, getAgentDisplayLabel, isLocalDevMode } from "@/lib/utils";
 import { Skeleton } from "@/components/ui/skeleton";
 import ModelService from "@/services/ModelService";
 import {
@@ -46,6 +46,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { getApiBaseUrl } from "@/lib/api-base-url";
 
 interface MessageComposerProps {
   projectId: string;
@@ -70,10 +71,7 @@ interface AttachedFile {
   file: File;
 }
 
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "";
-const IS_LOCALHOST =
-  BASE_URL.startsWith("http://localhost") ||
-  BASE_URL.startsWith("http://127.0.0.1");
+const IS_LOCALHOST = isLocalDevMode();
 
 // Agent IDs that can be switched to
 const SWITCHABLE_AGENT_IDS = [
@@ -226,7 +224,7 @@ const MessageComposer = ({
   // Node fetching and handling
   const fetchNodes = async (query: string) => {
     const headers = await getHeaders();
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const baseUrl = getApiBaseUrl();
     setIsSearchingNode(true);
     try {
       const response = await axios.post(

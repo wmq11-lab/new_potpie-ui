@@ -1,6 +1,7 @@
 import axios from "axios";
 import getHeaders from "@/app/utils/headers.util";
 import type { User } from "firebase/auth";
+import { getApiBaseUrl } from "@/lib/api-base-url";
 
 interface SignupPayload {
   uid: string;
@@ -26,7 +27,9 @@ interface CheckEmailResponse {
 }
 
 export default class AuthService {
-  private static baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+  private static apiBaseUrl(): string {
+    return getApiBaseUrl();
+  }
 
   /**
    * Sign up or sign in with email/password
@@ -53,7 +56,7 @@ export default class AuthService {
 
     try {
       const response = await axios.post<SignupResponse>(
-        `${this.baseUrl}/api/v1/signup`,
+        `${this.apiBaseUrl()}/api/v1/signup`,
         payload,
         { headers },
       );
@@ -101,7 +104,7 @@ export default class AuthService {
 
     try {
       const response = await axios.post<SignupResponse>(
-        `${this.baseUrl}/api/v1/signup`,
+        `${this.apiBaseUrl()}/api/v1/signup`,
         payload,
         { headers },
       );
@@ -130,7 +133,7 @@ export default class AuthService {
     if (!headers.Authorization) return null;
     try {
       const response = await axios.post<{ customToken: string }>(
-        `${this.baseUrl}/api/v1/auth/custom-token`,
+        `${this.apiBaseUrl()}/api/v1/auth/custom-token`,
         {},
         { headers },
       );
@@ -153,7 +156,7 @@ export default class AuthService {
   static async checkEmailForSSO(email: string): Promise<CheckEmailResponse> {
     try {
       const response = await axios.get<CheckEmailResponse>(
-        `${this.baseUrl}/api/v1/account/check-email?email=${encodeURIComponent(email)}`,
+        `${this.apiBaseUrl()}/api/v1/account/check-email?email=${encodeURIComponent(email)}`,
         { validateStatus: () => true }, // Don't throw on any status
       );
       return response.data;

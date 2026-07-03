@@ -1,5 +1,6 @@
 import axios from "axios";
 import getHeaders from "@/app/utils/headers.util";
+import { getApiBaseUrl } from "@/lib/api-base-url";
 
 export interface AttachmentUploadResponse {
   id: string;
@@ -16,7 +17,7 @@ export default class MediaService {
    * Backend accepts any file type; images are processed, others stored as document.
    */
   static async uploadFile(file: File): Promise<AttachmentUploadResponse> {
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const baseUrl = getApiBaseUrl();
     if (!baseUrl) {
       throw new Error("NEXT_PUBLIC_BASE_URL is not set");
     }

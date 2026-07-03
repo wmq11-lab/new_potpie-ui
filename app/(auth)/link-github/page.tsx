@@ -20,6 +20,7 @@ import { useRouter } from "next/navigation";
 import { usePostHog } from "posthog-js/react";
 import React, { useRef } from "react";
 import { toast } from "@/components/ui/sonner";
+import { getApiBaseUrl } from "@/lib/api-base-url";
 
 const LinkGithub = () => {
   const githubAppUrl =
@@ -63,7 +64,7 @@ const LinkGithub = () => {
         result.user.providerData.find((p) => p.providerId === "github.com")
           ?.uid || result.user.uid;
 
-      const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+      const baseUrl = getApiBaseUrl();
       const headers = await getHeaders();
 
       const userSignup = axios

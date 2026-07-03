@@ -12,6 +12,7 @@ import { Plug, ArrowLeft, ChevronRight, Home } from "lucide-react";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import { getApiBaseUrl } from "@/lib/api-base-url";
 
 export default function SentryIntegrationPage() {
   const router = useRouter();
@@ -28,7 +29,7 @@ export default function SentryIntegrationPage() {
       console.log("🚀 Initiating Sentry OAuth flow...");
 
       // Step 1: Get authorization URL from backend
-      const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+      const baseUrl = getApiBaseUrl();
       const redirectUri =
         process.env.NEXT_PUBLIC_SENTRY_REDIRECT_URI ||
         "http://localhost:8001/integrations/sentry/callback";

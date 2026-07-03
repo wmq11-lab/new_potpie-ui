@@ -52,6 +52,7 @@ import { planTypesEnum } from "@/lib/Constants";
 import { useAuthContext } from "@/contexts/AuthContext";
 import { Switch } from "@/components/ui/switch";
 import AgentCreationChatPanel from "@/components/agent-creation/AgentCreationChatPanel";
+import { getApiBaseUrl } from "@/lib/api-base-url";
 
 const AllAgents = () => {
   const { user } = useAuthContext();
@@ -195,7 +196,7 @@ const AllAgents = () => {
   const deleteCustomAgentForm = useMutation({
     mutationFn: async (agentId: string) => {
       const header = await getHeaders();
-      const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+      const baseUrl = getApiBaseUrl();
       return (await axios.delete(
         `${baseUrl}/api/v1/custom-agents/agents/${agentId}`,
         {
@@ -219,7 +220,7 @@ const AllAgents = () => {
   const deployAgent = useMutation({
     mutationFn: async (agentId: string) => {
       const headers = await getHeaders();
-      const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+      const baseUrl = getApiBaseUrl();
       return axios.post(
         `${baseUrl}/deployment/agents/${agentId}/deploy`,
         {},
@@ -242,7 +243,7 @@ const AllAgents = () => {
   const stopAgent = useMutation({
     mutationFn: async (agentId: string) => {
       const headers = await getHeaders();
-      const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+      const baseUrl = getApiBaseUrl();
       return axios.post(
         `${baseUrl}/deployment/agents/${agentId}/stop`,
         {},

@@ -1,5 +1,6 @@
 import { auth } from "@/configs/Firebase-config";
 import { isValidCliCallbackUrl } from "@/lib/auth/cli-callback-url";
+import { getApiBaseUrl } from "@/lib/api-base-url";
 
 export { isValidCliCallbackUrl };
 
@@ -44,7 +45,7 @@ export async function completeCliAuthentication(
       throw new CliAuthError("Not signed in. Please sign in and try again.");
     }
 
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const baseUrl = getApiBaseUrl();
     if (!baseUrl?.trim()) {
       throw new CliAuthError("API URL is not configured.");
     }

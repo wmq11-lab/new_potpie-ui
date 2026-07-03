@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/card";
 import { CheckCircle, XCircle, Loader2, ArrowLeft } from "lucide-react";
 import Image from "next/image";
+import { getApiBaseUrl } from "@/lib/api-base-url";
 
 export default function JiraRedirectPage() {
   const router = useRouter();
@@ -66,7 +67,7 @@ export default function JiraRedirectPage() {
         // Step 3: Send authorization code to backend immediately
         console.log("📡 Sending authorization code to backend...");
 
-        const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+        const baseUrl = getApiBaseUrl();
         const response = await fetch(
           `${baseUrl}/api/v1/integrations/jira/save`,
           {

@@ -31,6 +31,7 @@ import Link from "next/link";
 import posthog from "posthog-js";
 import { toast } from "sonner";
 import { useState } from "react";
+import { getApiBaseUrl } from "@/lib/api-base-url";
 
 export function NavUser({
   user,
@@ -89,7 +90,7 @@ export function NavUser({
 
       // Call backend API to send verification email to work email
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:8000'}/api/v1/account/resend-verification`,
+        `${getApiBaseUrl() || 'http://localhost:8000'}/api/v1/account/resend-verification`,
         {
           method: 'POST',
           headers: {

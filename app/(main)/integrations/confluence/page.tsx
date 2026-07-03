@@ -13,6 +13,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { useAuthContext } from "@/contexts/AuthContext";
+import { getApiBaseUrl } from "@/lib/api-base-url";
 
 export default function ConfluenceIntegrationPage() {
     const router = useRouter();
@@ -30,7 +31,7 @@ export default function ConfluenceIntegrationPage() {
             console.log("🚀 Initiating Confluence OAuth flow...");
 
             // Step 1: Get authorization URL from backend
-            const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+            const baseUrl = getApiBaseUrl();
             const redirectUri =
                 process.env.NEXT_PUBLIC_CONFLUENCE_REDIRECT_URI ||
                 "http://localhost:8001/api/v1/integrations/confluence/callback";

@@ -44,6 +44,7 @@ import axios from "axios";
 import getHeaders from "@/app/utils/headers.util";
 import ToolSelector from "@/components/agent-creation/ToolSelector";
 import { CustomAgentsFormValues } from "@/lib/Schema";
+import { getApiBaseUrl } from "@/lib/api-base-url";
 
 interface AgentReviewPanelProps {
   generatedAgent: CustomAgentsFormValues;
@@ -89,7 +90,7 @@ const AgentReviewPanel: React.FC<AgentReviewPanelProps> = ({
 
   const fetchTools = async () => {
     const header = await getHeaders();
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const baseUrl = getApiBaseUrl();
     const response = await axios.get(`${baseUrl}/api/v1/tools/list_tools`, {
       headers: header,
     });

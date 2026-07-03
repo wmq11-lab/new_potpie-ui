@@ -20,6 +20,7 @@ import AuthService from "@/services/AuthService";
 import axios from "axios";
 import posthog from "posthog-js";
 import { authClient } from '@/lib/sso/unified-auth';
+import { getApiBaseUrl } from "@/lib/api-base-url";
 
 const formSchema = z.object({
   email: z.string().email("Please enter a valid email address"),
@@ -239,7 +240,7 @@ const Signup = () => {
       if (!user) return false;
 
       const token = await user.getIdToken();
-      const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+      const baseUrl = getApiBaseUrl();
       const response = await axios.get(
         `${baseUrl}/api/v1/providers/me`,
         {

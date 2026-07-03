@@ -12,6 +12,7 @@ import { getUserFriendlyError } from "@/lib/utils/errorMessages";
 import { testimonials } from "@/lib/utils/testimonials";
 import Image from "next/image";
 import Link from "next/link";
+import { getApiBaseUrl } from "@/lib/api-base-url";
 
 // Helper function to extract company name from email domain
 const extractCompanyNameFromEmail = (email: string): string => {
@@ -164,7 +165,7 @@ const Onboarding = () => {
 
   const handleCheckoutRedirect = async (uid: string) => {
     try {
-      const subUrl = process.env.NEXT_PUBLIC_SUBSCRIPTION_BASE_URL;
+      const subUrl = getApiBaseUrl();
       const response = await axios.get(
         `${subUrl}/create-checkout-session?user_id=${uid}&plan_type=${plan}`,
         { headers: { "Content-Type": "application/json" } }
@@ -220,7 +221,7 @@ const Onboarding = () => {
         const authenticatedUid = user.uid;
 
         const token = await user.getIdToken();
-        const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+        const baseUrl = getApiBaseUrl();
         
         const response = await axios.post(
           `${baseUrl}/api/v1/user/onboarding`,
@@ -267,7 +268,7 @@ const Onboarding = () => {
         const user = auth.currentUser;
         if (user) {
           const token = await user.getIdToken();
-          const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+          const baseUrl = getApiBaseUrl();
           const response = await axios.get(
             `${baseUrl}/api/v1/providers/me`,
             {
@@ -391,7 +392,7 @@ const Onboarding = () => {
         console.log("Linking GitHub to original user UID:", originalUserUid);
       }
 
-      const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+      const baseUrl = getApiBaseUrl();
       const headers = await getHeaders();
 
       // Call signup endpoint to link GitHub to the ORIGINAL authenticated user (Google SSO)

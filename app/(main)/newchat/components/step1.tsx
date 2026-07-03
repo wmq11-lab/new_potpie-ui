@@ -64,6 +64,8 @@ import axios from "axios";
 import getHeaders from "@/app/utils/headers.util";
 import ParsingProgress from "./ParsingProgress";
 import FileSelector, { ParseFilters } from "./FileSelector";
+import { isLocalDevMode } from "@/lib/utils";
+import { getApiBaseUrl } from "@/lib/api-base-url";
 
 const repoLinkSchema = z.object({
   repoLink: z
@@ -268,7 +270,7 @@ const Step1: React.FC<Step1Props> = ({ setProjectId, setChatStep }) => {
 
     try {
       const headers = await getHeaders();
-      const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+      const baseUrl = getApiBaseUrl();
 
       dispatch(setRepoName(repo_path));
       if (commit_id) {
@@ -614,9 +616,7 @@ const Step1: React.FC<Step1Props> = ({ setProjectId, setChatStep }) => {
                     )}
                     <CommandEmpty>
                       {searchValue.startsWith("https://github.com/") &&
-                      !process.env.NEXT_PUBLIC_BASE_URL?.includes(
-                        "localhost",
-                      ) ? (
+                      !isLocalDevMode() ? (
                         <Button
                           onClick={() => {
                             handleSetPublicRepoDialog(true);
@@ -631,9 +631,7 @@ const Step1: React.FC<Step1Props> = ({ setProjectId, setChatStep }) => {
                         (searchValue.startsWith("/") ||
                           searchValue.includes(":\\") ||
                           searchValue.includes(":/")) &&
-                        process.env.NEXT_PUBLIC_BASE_URL?.includes(
-                          "localhost",
-                        ) ? (
+                        isLocalDevMode() ? (
                         <Button
                           onClick={() => {
                             setIsLocalRepoDailog(true);
@@ -700,9 +698,7 @@ const Step1: React.FC<Step1Props> = ({ setProjectId, setChatStep }) => {
                       </span>
                     </CommandItem>
                     <CommandSeparator className="my-1" />
-                    {process.env.NEXT_PUBLIC_BASE_URL?.includes(
-                      "localhost",
-                    ) && (
+                    {isLocalDevMode() && (
                       <>
                         <CommandItem
                           value="local"

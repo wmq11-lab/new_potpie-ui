@@ -1,0 +1,35 @@
+   ▲ Next.js 15.5.18
+   - Local:        http://localhost:3000
+   - Network:      http://172.16.27.27:3000
+   - Environments: .env
+
+ ✓ Starting...
+ ✓ Ready in 2.3s
+ ○ Compiling / ...
+
+warn - The class `ease-[cubic-bezier(0.4,0,0.2,1)]` is ambiguous and matches multiple utilities.
+warn - If this is content and not a class, replace it with `ease-&lsqb;cubic-bezier(0.4,0,0.2,1)&rsqb;` to silence this warning.
+ ✓ Compiled / in 3.2s (2385 modules)
+[TypeError: this._currentUser._stopProactiveRefresh is not a function]
+ ⨯ unhandledRejection: [TypeError: this._currentUser._stopProactiveRefresh is not a function]
+ ⨯ unhandledRejection:  [TypeError: this._currentUser._stopProactiveRefresh is not a function]
+ GET / 200 in 3925ms
+ ✓ Compiled in 709ms (992 modules)
+ ○ Compiling /chat-steps ...
+ ✓ Compiled /chat-steps in 855ms (2536 modules)
+[TypeError: this._currentUser._stopProactiveRefresh is not a function]
+ ⨯ unhandledRejection: [TypeError: this._currentUser._stopProactiveRefresh is not a function]
+ ⨯ unhandledRejection:  [TypeError: this._currentUser._stopProactiveRefresh is not a function]
+ GET /chat-steps 200 in 1178ms
+ GET /chat-steps 200 in 77ms
+ ○ Compiling /chat/[chatId] ...
+ ✓ Compiled /chat/[chatId] in 4.2s (9257 modules)
+ GET /chat/019ef3c0-8912-7c87-b9ad-7892ffe9722b 200 in 4898ms
+[TypeError: this._currentUser._stopProactiveRefresh is not a function]
+ ⨯ unhandledRejection: [TypeError: this._currentUser._stopProactiveRefresh is not a function]
+ ⨯ unhandledRejection:  [TypeError: this._currentUser._stopProactiveRefresh is not a function]
+ GET /chat/019ef3c0-8912-7c87-b9ad-7892ffe9722b 200 in 662ms
+ GET /chat/019ef3c0-8912-7c87-b9ad-7892ffe9722b 200 in 80ms
+ GET /chat/019ef3c0-8912-7c87-b9ad-7892ffe9722b 200 in 82ms
+ GET /chat/019ef3c0-8912-7c87-b9ad-7892ffe9722b 200 in 84ms
+[?25h

@@ -184,6 +184,17 @@ export const isMultimodalEnabled = (): boolean => {
   return enabled === 'true' || enabled === '1';
 };
 
+/** Local repo upload / dev-only UI (not tied to BASE_URL hostname). */
+export const isLocalDevMode = (): boolean => {
+  if (process.env.NEXT_PUBLIC_ENV === "local") return true;
+  const base = process.env.NEXT_PUBLIC_BASE_URL || "";
+  return (
+    base.includes("localhost") ||
+    base.includes("127.0.0.1") ||
+    /https?:\/\/(192\.168\.|10\.|172\.(1[6-9]|2\d|3[0-1])\.)/.test(base)
+  );
+};
+
 // Generate a mock user for development mode
 export const generateMockUser = () => {
   // Check if Firebase is enabled

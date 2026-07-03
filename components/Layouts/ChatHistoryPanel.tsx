@@ -53,6 +53,7 @@ import axios from "axios";
 import getHeaders from "@/app/utils/headers.util";
 import { useAuthContext } from "@/contexts/AuthContext";
 import { z } from "zod";
+import { getApiBaseUrl } from "@/lib/api-base-url";
 
 interface Chat {
   id: string;
@@ -483,7 +484,7 @@ export function ChatHistoryPanel() {
   const handleDeleteAccess = async (email: string) => {
     if (!selectedChat) return;
     try {
-      const baseUrl = process.env.NEXT_PUBLIC_CONVERSATION_BASE_URL;
+      const baseUrl = getApiBaseUrl();
       await axios.delete(
         `${baseUrl}/api/v1/conversations/${selectedChat.id}/access`,
         {

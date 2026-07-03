@@ -12,6 +12,7 @@ import {
 import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
+import { getApiBaseUrl } from "@/lib/api-base-url";
 
 export default function ConfluenceRedirectPage() {
     return (
@@ -73,7 +74,7 @@ function ConfluenceRedirectContent() {
 
                 console.log("✅ Authorization code received, saving integration...");
 
-                const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+                const baseUrl = getApiBaseUrl();
                 const response = await fetch(
                     `${baseUrl}/api/v1/integrations/confluence/save`,
                     {

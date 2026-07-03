@@ -35,6 +35,7 @@ import { useAuthContext } from "@/contexts/AuthContext";
 import { Card, CardContent } from "@/components/ui/card";
 import { ScrollArea } from "@radix-ui/react-scroll-area";
 import { Visibility } from "@/lib/Constants";
+import { getApiBaseUrl } from "@/lib/api-base-url";
 
 const emailSchema = z
   .string()
@@ -103,7 +104,7 @@ const Navbar = ({
       const headers = await getHeaders();
       try {
         const response = await axios.patch(
-          `${process.env.NEXT_PUBLIC_CONVERSATION_BASE_URL}/api/v1/conversations/${currentConversationId}/rename`,
+          `${getApiBaseUrl()}/api/v1/conversations/${currentConversationId}/rename`,
           { title: inputValue },
           { headers }
         );
@@ -243,7 +244,7 @@ const Navbar = ({
 
   const handleDelete = async (email: string) => {
     try {
-      const baseUrl = process.env.NEXT_PUBLIC_CONVERSATION_BASE_URL;
+      const baseUrl = getApiBaseUrl();
       await axios.delete(
         `${baseUrl}/api/v1/conversations/${currentConversationId}/access`,
         {

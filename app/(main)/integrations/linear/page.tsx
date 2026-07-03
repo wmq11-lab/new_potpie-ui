@@ -12,6 +12,7 @@ import { Plug, ArrowLeft, ChevronRight, Home } from "lucide-react";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import { getApiBaseUrl } from "@/lib/api-base-url";
 
 export default function LinearIntegrationPage() {
   const router = useRouter();
@@ -28,7 +29,7 @@ export default function LinearIntegrationPage() {
       console.log("🚀 Initiating Linear OAuth flow...");
 
       // Step 1: Direct redirect to backend OAuth initiation endpoint
-      const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+      const baseUrl = getApiBaseUrl();
 
       // The /linear/callback path is what Linear is registered to redirect to;
       // /linear/initiate validates that we pass it the same value.

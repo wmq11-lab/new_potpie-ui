@@ -10,6 +10,7 @@ import { setChat } from "@/lib/state/Reducers/chat";
 import { AppDispatch, RootState } from "@/lib/state/store";
 import { useDispatch, useSelector } from "react-redux";
 import { systemAgents } from "@/lib/Constants";
+import { getApiBaseUrl } from "@/lib/api-base-url";
 
 interface NodeSelectorFormProps {
   projectId: string;
@@ -39,7 +40,7 @@ const NodeSelectorForm: React.FC<NodeSelectorFormProps> = ({
 
   const fetchNodes = async (query: string) => {
     const headers = await getHeaders();
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const baseUrl = getApiBaseUrl();
     try {
       const response = await axios.post(
         `${baseUrl}/api/v1/search`,
